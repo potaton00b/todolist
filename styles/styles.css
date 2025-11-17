@@ -1,0 +1,249 @@
+*{
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+.container{
+    display: grid;
+    grid-template-columns: 1fr 3px 4fr;
+}
+
+#divider{
+    background-color: gray;
+    opacity: 30%;
+}
+
+.add-icon{
+    pointer-events: none;
+}
+/**************************************************/
+/*----------------------SIDEBAR-------------------*/
+/**************************************************/
+.sidebar{
+    height: 100vh;
+    padding: 2rem;
+    padding-right: 1rem;
+}
+
+.sidebar-title{
+    display: flex;
+    align-items: center;
+    margin: 1rem 0;
+}
+
+.sidebar-title > span{
+    margin-right: 0.5rem;
+}
+
+.sidebar-projects{
+    margin-left: 1rem;
+}
+
+.project-list{
+    padding-top: 0.3rem;
+}
+.project-list > div{
+    margin: 1.5rem 0;
+    outline: 1px solid black;
+}
+
+.add-project{
+    display: flex;
+    align-items: center;
+    margin-top: 2rem;
+}
+
+.add-project > span{
+    margin-right: 0.2rem;
+    
+}
+
+.hidden{
+    visibility: hidden;
+}
+
+.projectElement{
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+
+}
+
+.projectElement > p{
+    flex: auto;
+}
+
+.delete-project-icon{
+    padding: 3px;
+}
+
+/**************************************************/
+/*------------------CONTENT PANE------------------*/
+/**************************************************/
+
+
+.contentPane{
+    padding: 2rem;
+}
+
+#content-pane-divider{
+    height: 3px;
+    background-color: gray;
+    opacity: 30%;
+    margin: 0 -2rem;
+}
+
+.content-pane-header{
+    min-height: 5rem;
+    padding: 1rem;
+    padding-top: 0rem;
+}
+
+#project-title{
+    font-size: 1.3rem;
+}
+
+#num-active-tasks{
+    font-size: 0.8rem;
+    margin-top: 4px;
+}
+
+.content-pane-body{
+    padding: 1rem;
+}
+
+.content-pane-add-task{
+    min-height: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+    justify-content: center;
+}
+
+#add-task-component {
+    width: 100%;
+    display: flex;
+}
+
+#add-task-button{
+    height: 40px;
+    aspect-ratio: 1;
+    margin-left: 10px;
+    border-radius: 7px;
+    background-color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.add-task-icon{
+    color: white;
+}
+
+#input-wrapper{
+    flex: auto;
+    display: flex;
+    padding: 0rem;
+    
+}
+
+.input-form{
+    flex: 1;
+    font-size: 1.4rem;
+    padding: 0.5rem;
+    border-radius: 7px;
+    background-color: antiquewhite;
+    outline: 1px solid black;
+
+}
+
+.content-pane-active{
+    padding: 1rem 0;
+}
+
+.content-pane-active > h3{
+    padding: 0rem 0;
+}
+
+.content-pane-completed{
+    padding: 1rem 0;
+}
+
+.content-pane-completed > h3{
+    padding: 0.5rem 0;
+}
+
+
+/**************************************************/
+/*------------------TASK ELEMENTS-----------------*/
+/**************************************************/
+
+.taskElement{
+    display: flex;
+    align-items: center;
+    border: 1px solid black;
+    border-radius: 5px;
+    min-height: 50px;
+    padding: 0px;
+    margin: 10px 0;
+}
+
+.task-checkbox{
+    
+    width: 25px;
+    height: 25px;
+    aspect-ratio: 1;
+    border: 2px solid #333;
+    border-radius: 5px;
+    margin: 0.5rem 0.8rem;
+}
+
+.task-checkbox > span{
+    position: relative;
+    bottom: 15px;
+    right: 6px;
+    font-size: 2.8rem;
+}
+
+.task-checkbox:hover{
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+}
+
+.checkbox-hidden {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+/* Show faint checkmark on hover for incomplete tasks */
+.taskElement:not(.completed-task):hover .checkbox-hidden {
+    opacity: 0.6;
+}
+
+/* Completed tasks: always show the checkmark */
+.taskElement.completed-task .task-checkbox .material-symbols-outlined {
+    opacity: 1;
+}
+
+
+
+.taskElement > p{
+    flex: auto;
+}
+
+.task-delete{
+    margin-right: 10px;
+    padding: 2px;
+    font-size: 2rem;
+}
+
+.completed-task{
+    opacity: 0.5;
+}
+
+.completed-task > p{
+    text-decoration: line-through;
+}
